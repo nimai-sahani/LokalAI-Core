@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LokalAI — Ground Intelligence for India</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ink:#0a0a08;
+--paper:#f5f2eb;
+--gold:#c9a84c;
+--gold-dim:#8a6e2f;
+--dim:#1a1a16;
+--mid:#2e2e28;
+--text-muted:#7a7a6e;
+--text-dim:#4a4a42;
+--border:#2a2a24;
+--serif:'Playfair Display',Georgia,serif;
+--sans:'DM Sans',sans-serif;
+--mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--border);background:rgba(10,10,8,0.92);backdrop-filter:blur(12px)}
+.nav-logo{font-family:var(--mono);font-size:13px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.3s}
+.nav-links a:hover{color:var(--paper)}
+.nav-cta{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1.2rem;border:0.5px solid var(--gold);color:var(--gold);text-decoration:none;transition:all 0.3s}
+.nav-cta:hover{background:var(--gold);color:var(--ink)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 6rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(201,168,76,0.06) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(201,168,76,0.04) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;opacity:0.03;background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);background-size:60px 60px}
+.hero-tag{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:2rem;display:flex;align-items:center;gap:1rem}
+.hero-tag::before{content:'';display:block;width:40px;height:0.5px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-size:clamp(3rem,8vw,7rem);font-weight:400;line-height:1.05;max-width:800px;margin-bottom:2rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:15px;color:var(--text-muted);max-width:480px;line-height:1.8;margin-bottom:3rem;font-weight:300}
+.hero-actions{display:flex;align-items:center;gap:2rem}
+.btn-primary{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:0.9rem 2rem;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:500;transition:all 0.3s;display:inline-block}
+.btn-primary:hover{background:var(--paper)}
+.btn-ghost{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:color 0.3s}
+.btn-ghost:hover{color:var(--paper)}
+.hero-scroll{position:absolute;bottom:3rem;right:3rem;font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--text-dim);text-transform:uppercase;writing-mode:vertical-rl;display:flex;align-items:center;gap:1rem}
+.hero-scroll::after{content:'';display:block;width:0.5px;height:60px;background:var(--text-dim)}
+
+/* SECTION BASE */
+section{padding:8rem 3rem}
+.section-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.25em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);font-weight:400;line-height:1.15;margin-bottom:1.5rem}
+.section-title em{font-style:italic;color:var(--gold)}
+
+/* PROBLEM */
+.problem{background:var(--dim);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:4rem}
+.problem-text p{color:var(--text-muted);font-size:15px;margin-bottom:1.5rem;line-height:1.9}
+.problem-text p strong{color:var(--paper);font-weight:400}
+.problem-stats{display:grid;gap:0}
+.stat-row{padding:1.5rem 0;border-bottom:0.5px solid var(--border);display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
+.stat-row:first-child{border-top:0.5px solid var(--border)}
+.stat-num{font-family:var(--serif);font-size:2.5rem;color:var(--gold);font-weight:400;line-height:1}
+.stat-label{font-size:13px;color:var(--text-muted);line-height:1.5}
+
+/* DIFFERENCE */
+.difference-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:4rem;border:0.5px solid var(--border)}
+.diff-card{padding:2.5rem;border-right:0.5px solid var(--border);position:relative;transition:background 0.4s}
+.diff-card:last-child{border-right:none}
+.diff-card:hover{background:var(--dim)}
+.diff-num{font-family:var(--mono);font-size:10px;color:var(--gold-dim);letter-spacing:0.15em;margin-bottom:1.5rem}
+.diff-card h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;margin-bottom:1rem;line-height:1.3}
+.diff-card p{font-size:13px;color:var(--text-muted);line-height:1.8}
+
+/* SERVICES */
+.services{background:var(--dim)}
+.services-intro{max-width:560px;margin-bottom:5rem}
+.services-intro p{color:var(--text-muted);font-size:15px;margin-top:1rem}
+.services-table{border:0.5px solid var(--border)}
+.service-row{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;padding:1.5rem 2rem;border-bottom:0.5px solid var(--border);align-items:center;transition:background 0.3s;gap:1rem}
+.service-row:last-child{border-bottom:none}
+.service-row:hover{background:rgba(201,168,76,0.03)}
+.service-header{background:rgba(201,168,76,0.05);padding:1rem 2rem;border-bottom:0.5px solid var(--border)}
+.service-header-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:1rem}
+.service-header span{font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--gold-dim);text-transform:uppercase}
+.service-name{font-family:var(--serif);font-size:1.1rem;font-weight:400}
+.service-sub{font-size:12px;color:var(--text-muted);margin-top:0.3rem}
+.service-price{font-family:var(--mono);font-size:14px;color:var(--gold)}
+.service-time{font-size:12px;color:var(--text-muted)}
+.service-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.8rem;border:0.5px solid var(--border);color:var(--text-dim);display:inline-block}
+.service-tag.hot{border-color:var(--gold-dim);color:var(--gold)}
+
+/* WHO */
+.who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:4rem;border:0.5px solid var(--border)}
+.who-card{padding:2.5rem;border-right:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.who-card:nth-child(2n){border-right:none}
+.who-card:nth-child(3),.who-card:nth-child(4){border-bottom:none}
+.who-card h3{font-family:var(--serif);font-size:1.2rem;font-weight:400;margin-bottom:0.8rem}
+.who-card p{font-size:13px;color:var(--text-muted);line-height:1.8}
+.who-card .who-icon{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.15em;margin-bottom:1.2rem}
+
+/* ODISHA */
+.odisha{background:var(--dim);overflow:hidden;position:relative}
+.odisha-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.odisha-text p{color:var(--text-muted);font-size:15px;line-height:1.9;margin-bottom:1.5rem}
+.odisha-facts{display:grid;gap:0}
+.fact{padding:1.2rem 0;border-bottom:0.5px solid var(--border);display:flex;gap:1.5rem;align-items:flex-start}
+.fact:first-child{border-top:0.5px solid var(--border)}
+.fact-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;margin-top:0.5rem;flex-shrink:0}
+.fact p{font-size:13px;color:var(--text-muted);line-height:1.7}
+.fact p strong{color:var(--paper);font-weight:400}
+
+/* PROCESS */
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;border:0.5px solid var(--border)}
+.step{padding:2rem 1.5rem;border-right:0.5px solid var(--border)}
+.step:last-child{border-right:none}
+.step-num{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:1.5rem}
+.step h3{font-family:var(--serif);font-size:1.1rem;font-weight:400;margin-bottom:0.8rem;line-height:1.3}
+.step p{font-size:12px;color:var(--text-muted);line-height:1.7}
+
+/* CTA */
+.cta-section{text-align:center;padding:10rem 3rem;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,0.07) 0%,transparent 65%)}
+.cta-section .section-title{font-size:clamp(2.5rem,6vw,5rem);max-width:600px;margin:0 auto 1.5rem}
+.cta-section p{color:var(--text-muted);font-size:15px;max-width:400px;margin:0 auto 3rem}
+.cta-actions{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:0.5px solid var(--border);padding:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase}
+.footer-copy{font-size:12px;color:var(--text-dim)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:12px;color:var(--text-dim);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--text-muted)}
+
+/* DIVIDER */
+.divider{height:0.5px;background:var(--border);margin:0}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{animation:fadeUp 0.8s ease both}
+.hero h1{animation:fadeUp 0.8s 0.2s ease both}
+.hero-sub{animation:fadeUp 0.8s 0.4s ease both}
+.hero-actions{animation:fadeUp 0.8s 0.6s ease both}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">LokalAI</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#who">Who We Serve</a></li>
+    <li><a href="#odisha">Odisha Edge</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Intelligence</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Ground Intelligence · India</div>
+  <h1>India's most <em>underreported</em> markets — decoded.</h1>
+  <p class="hero-sub">AI-powered market research built on genuine ground-level knowledge. For startups, investors, and global businesses who can't afford to get India wrong.</p>
+  <div class="hero-actions">
+    <a href="#services" class="btn-primary">View Intelligence Reports</a>
+    <a href="#odisha" class="btn-ghost">Our Odisha Advantage →</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<div class="divider"></div>
+
+<section class="problem" id="problem">
+  <div class="section-tag">The Problem</div>
+  <div class="section-title">India is not one market.<br>It's <em>28 different countries.</em></div>
+  <div class="problem-grid">
+    <div class="problem-text">
+      <p>A company that succeeds in Mumbai can <strong>completely fail in Bhubaneswar</strong> doing the exact same thing. Each state has different language, culture, policy, consumer behavior, and regulatory environment.</p>
+      <p>Big consulting firms charge ₹20–50 lakhs and take 3 months — delivering a generic report written by someone who has <strong>never visited that market.</strong></p>
+      <p>LokalAI delivers institutional-quality intelligence in days, not months. At prices that growing businesses can actually afford.</p>
+    </div>
+    <div class="problem-stats">
+      <div class="stat-row">
+        <div class="stat-num">₹20L+</div>
+        <div class="stat-label">Minimum project cost at a Big 4 firm — inaccessible to 99% of startups</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">3mo</div>
+        <div class="stat-label">Average delivery time for traditional research — outdated before you read it</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">1.2L</div>
+        <div class="stat-label">DPIIT-recognized startups in India with no good intelligence option</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">5–10d</div>
+        <div class="stat-label">LokalAI delivery window — reflecting current ground reality, not history</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="difference" style="padding:8rem 3rem">
+  <div class="section-tag">Why LokalAI</div>
+  <div class="section-title">The intelligence gap<br>costs <em>real money.</em></div>
+  <div class="difference-grid">
+    <div class="diff-card">
+      <div class="diff-num">01 — Speed</div>
+      <h3>Days, not months</h3>
+      <p>AI tools synthesize hundreds of sources simultaneously — government databases, startup data, news, policy documents. What takes 3 weeks takes us 3–5 days.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">02 — Depth</div>
+      <h3>Ground truth, not desk research</h3>
+      <p>We bridge the gap between policy-on-paper and ground-level-reality. The difference in India is enormous. We're from here. We understand how it actually works.</p>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">03 — Access</div>
+      <h3>Startup-accessible pricing</h3>
+      <p>A seed-stage startup can afford proper market research. Not just companies who can write ₹50 lakh checks. Every report includes a video walkthrough of key findings.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="services" id="services">
+  <div class="services-intro">
+    <div class="section-tag">Intelligence Products</div>
+    <div class="section-title">Every level of <em>intelligence</em> you need.</div>
+    <p>From quick market snapshots to full strategic engagements. Every report includes a 15-minute video walkthrough — no other research provider does this.</p>
+  </div>
+  <div class="services-table">
+    <div class="service-header">
+      <div class="service-header-grid">
+        <span>Product</span>
+        <span>Price</span>
+        <span>Delivery</span>
+        <span>Best For</span>
+      </div>
+    </div>
+    <div class="service-row">
+      <div><div class="service-name">LokalScan</div><div class="service-sub">5–7 page quick snapshot</div></div>
+      <div class="service-price">₹9,999</div>
+      <div class="service-time">48–72 hrs</div>
+      <div><span class="service-tag">Fast decisions</span></div>
+    </div>
+    <div class="service-row">
+      <div><div class="service-name">LokalBrief</div><div class="service-sub">10-page sector briefing</div></div>
+      <div class="service-price">₹14,999</div>
+      <div class="service-time">5 days</div>
+      <div><span class="service-tag">Initial exploration</span></div>
+    </div>
+    <div class="service-row">
+      <div><div class="service-name">LokalDeep</div><div class="service-sub">Full 20–25 page research report</div></div>
+      <div class="service-price">₹34,999</div>
+      <div class="service-time">7–10 days</div>
+      <div><span class="service-tag hot">Flagship</span></div>
+    </div>
+    <div class="service-row">
+      <div><div class="service-name">LokalPitch</div><div class="service-sub">Investor-ready market research</div></div>
+      <div class="service-price">₹44,999</div>
+      <div class="service-time">10–12 days</div>
+      <div><span class="service-tag">Fundraising</span></div>
+    </div>
+    <div class="service-row">
+      <div><div class="service-name">LokalEntry</div><div class="service-sub">Complete India entry package</div></div>
+      <div class="service-price">₹84,999</div>
+      <div class="service-time">15 days</div>
+      <div><span class="service-tag">Foreign companies</span></div>
+    </div>
+    <div class="service-row">
+      <div><div class="service-name">LokalWatch</div><div class="service-sub">Ongoing sector monitoring</div></div>
+      <div class="service-price">₹19,999/mo</div>
+      <div class="service-time">Monthly</div>
+      <div><span class="service-tag hot">Subscription</span></div>
+    </div>
+    <div class="service-row">
+      <div><div class="service-name">LokalOdisha Quarterly</div><div class="service-sub">Odisha-specific investment intelligence</div></div>
+      <div class="service-price">₹8,999/mo</div>
+      <div class="service-time">Quarterly</div>
+      <div><span class="service-tag hot">Odisha focus</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="who" style="padding:8rem 3rem">
+  <div class="section-tag">Who We Serve</div>
+  <div class="section-title">Built for the people<br>who <em>move India forward.</em></div>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="who-icon">01 — Startups</div>
+      <h3>Indian Startups (Seed to Series B)</h3>
+      <p>Geographic expansion, new product launch, fundraising preparation, competitive strategy. Our research is cheap insurance against expensive market mistakes.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-icon">02 — Investors</div>
+      <h3>Angel Investors & Small VCs</h3>
+      <p>Sector landscape before writing checks, due diligence support, ongoing monitoring. A ₹30,000 research report is rounding error insurance against a ₹5Cr bad bet.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-icon">03 — Global</div>
+      <h3>Foreign Companies Entering India</h3>
+      <p>India entry roadmap, regulatory framework, state selection, sector feasibility. Their cost of getting India wrong is millions. Our fee is genuinely trivial by comparison.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-icon">04 — Policy</div>
+      <h3>NGOs & Policy Organizations</h3>
+      <p>Ground-level socioeconomic intelligence, policy impact analysis, sector-specific data. Institutional budgets, institutional-quality research delivered fast.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="odisha" id="odisha">
+  <div class="odisha-inner">
+    <div class="odisha-text">
+      <div class="section-tag">The Odisha Edge</div>
+      <div class="section-title">One of India's fastest-growing states — <em>almost no one is covering it.</em></div>
+      <p>Odisha is experiencing one of the most significant economic transformations of any Indian state. The firms in Delhi and Mumbai don't understand it. The ones abroad don't even know it exists.</p>
+      <p>LokalAI is the specialist intelligence provider for one of India's most significant and most underreported investment destinations. We're not theorizing from an office — we're from here.</p>
+      <a href="#services" class="btn-primary" style="margin-top:1rem;display:inline-block">Get Odisha Intelligence</a>
+    </div>
+    <div class="odisha-facts">
+      <div class="fact">
+        <div class="fact-dot"></div>
+        <p><strong>Massive industrial expansion</strong> — steel, mining, aluminum sectors growing at unprecedented pace with global investment flowing in</p>
+      </div>
+      <div class="fact">
+        <div class="fact-dot"></div>
+        <p><strong>₹10+ lakh crore</strong> in investment intent at Utkarsh Odisha summit — one of the largest state investment summits in Indian history</p>
+      </div>
+      <div class="fact">
+        <div class="fact-dot"></div>
+        <p><strong>Dhamra & Paradip ports</strong> becoming national logistics hubs, reshaping East India trade routes permanently</p>
+      </div>
+      <div class="fact">
+        <div class="fact-dot"></div>
+        <p><strong>Renewable energy</strong> investments accelerating as state positions itself as clean energy hub for Eastern India</p>
+      </div>
+      <div class="fact">
+        <div class="fact-dot"></div>
+        <p><strong>Kandhamal</strong> — India's largest turmeric and ginger belt, premium quality, massively underserved by formal market intelligence</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="process" style="padding:8rem 3rem">
+  <div class="section-tag">How It Works</div>
+  <div class="section-title">Intelligence delivered<br>in <em>four steps.</em></div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01 — Brief</div>
+      <h3>Tell us your decision</h3>
+      <p>What are you trying to decide? Which market, sector, or geography? We scope the research around your actual business question.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02 — Research</div>
+      <h3>AI + ground intelligence</h3>
+      <p>We synthesize hundreds of sources — databases, policy documents, news, field knowledge — simultaneously. No generic templates.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03 — Report</div>
+      <h3>Actionable, not academic</h3>
+      <p>Every report answers: what does this data mean, what should you do, and what are the non-obvious things most people miss.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04 — Walkthrough</div>
+      <h3>15-min video briefing</h3>
+      <p>A recorded walkthrough of key findings and exactly what to do with them. No other research provider does this. Clients say it's the most valuable part.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="cta-section" id="contact">
+  <div class="section-tag" style="justify-content:center;display:flex">Start Here</div>
+  <div class="section-title">The cost of bad intelligence<br>is always <em>higher.</em></div>
+  <p>Tell us what decision you're facing. We'll tell you which product fits and deliver intelligence that makes you confident.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@lokalai.in" class="btn-primary">Commission Research</a>
+    <a href="mailto:hello@lokalai.in" class="btn-ghost" style="color:var(--text-muted)">Send a Brief →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">LokalAI.in</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#odisha">Odisha Edge</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 LokalAI — Ground Intelligence for India</div>
+</footer>
+
+</body>
+</html>
